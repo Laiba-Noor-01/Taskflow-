@@ -1,0 +1,162 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Organize Your Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="logo">TaskFlow</div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" data-aos="fade-up">
+    <h1>TaskFlow</h1>
+    <p>Organize your tasks and boost productivity with ease.  <br>
+       Stay focused and manage deadlines effortlessly.</p>
+    <button id="getStartedBtn">Get Started</button>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features" data-aos="fade-right">
+    <h2>Features</h2>
+    <div class="feature-list">
+      <div class="feature" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt="Task Icon">
+        <h3>Easy Task Management</h3>
+        <p>Organize your daily tasks with an intuitive interface.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png" alt="Calendar Icon">
+        <h3>Calendar Integration</h3>
+        <p>Stay on schedule with calendar syncing and reminders.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" alt="Team Icon">
+        <h3>Team Collaboration</h3>
+        <p>Work together with your team seamlessly.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- Reviews -->
+  <section class="reviews" id="reviews" data-aos="fade-up">
+    <h2>What Our Users Say</h2>
+    <div class="review-list">
+      <div class="review" data-aos="fade-up" data-aos-delay="100">
+        "TaskFlow has completely changed the way I work! I’m more focused and less stressed." – Sarah K.
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="200">
+        "The best productivity app I’ve ever used. The reminders keep me on track every day." – Ali R.
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="300">
+        "Our whole team is more organized now, meetings are shorter, and deadlines are met." – John M.
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="400">
+        "I love how simple yet powerful TaskFlow is. It keeps everything in one place." – Maria L.
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="500">
+        "The calendar integration is a game-changer. I never miss a deadline anymore." – Ahmed Z.
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="600">
+        "Finally, an app that’s both easy to use and effective for managing projects!" – Emily R.
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Pricing -->
+  <section class="pricing" data-aos="fade-left" id="pricing">
+    <h2>Pricing</h2>
+    <div class="pricing-cards">
+      <div class="card" data-aos="flip-left" data-aos-delay="100">
+        <h3>Free</h3>
+        <p>PKR 0/month</p>
+        <ul>
+          <li>Basic Task Management</li>
+          <li>1 Project</li>
+          <li>Email Support</li>
+        </ul>
+        <button>Choose Free</button>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <h3>Pro</h3>
+        <p>PKR 2500/month</p>
+        <ul>
+          <li>Unlimited Tasks</li>
+          <li>Priority Support</li>
+          <li>Calendar Integration</li>
+        </ul>
+        <button>Choose Pro</button>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="300">
+        <h3>Team</h3>
+        <p>PKR 4500/month</p>
+        <ul>
+          <li>Team Collaboration</li>
+          <li>Advanced Analytics</li>
+          <li>Dedicated Support</li>
+        </ul>
+        <button>Choose Team</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up">
+    <p>© 2025 TaskFlow, All rights reserved!</p>
+    <div class="socials">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      once: true
+    });
+
+    // refresh after load to handle layout shifts
+    window.addEventListener('load', () => {
+      AOS.refresh();
+    });
+
+    // smooth scroll for navigation
+    document.querySelectorAll('header nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // smooth scroll for Get Started button
+    document.getElementById('getStartedBtn').addEventListener('click', function () {
+      const target = document.getElementById('pricing');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+
+</body>
+</html>
